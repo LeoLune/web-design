@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T.P.O | 시간, 장소, 상황에 맞는 나만의 taste</title>
+    <meta
+      name="description"
+      content="Time · Place · Occasion. 다양한 브랜드와 함께 제안하는 패션 큐레이션 서비스 T.P.O"
+    />
+
+    <!-- 웹폰트 : Noto Sans KR(한글), Inter(영문 라벨) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS 불러오는 순서가 중요합니다 : 변수 → 기본 → 스타일 → 반응형 -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- 아이콘 모음 : 아래에서 <use href="#icon-이름">으로 재사용합니다 -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path
+          d="M7 17 17 7M8 7h9v9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path
+          d="M4 6h16M4 12h16M4 18h16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path
+          d="M6 6l12 12M18 6 6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle
+          cx="11"
+          cy="11"
+          r="7.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="m20.5 20.5-4-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+
+    <!-- =====================================================
+       1. 헤더 (Header)
+       ===================================================== -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="#" class="header__logo" aria-label="T.P.O 홈">T.P.O</a>
+
+        <div class="header__right">
+          <!-- PC 전용 텍스트 메뉴 (태블릿·모바일에서는 숨김) -->
+          <nav class="gnb" aria-label="주요 메뉴">
+            <a href="#brands" class="gnb__link is-active">추천 브랜드</a>
+            <a href="#intro" class="gnb__link">소개</a>
+            <a href="#cta" class="gnb__link">오늘의 코디</a>
+          </nav>
+
+          <div class="header__utils">
+            <!-- 햄버거 버튼 : 누르면 아래 메뉴 패널이 열립니다 -->
+            <button
+              type="button"
+              class="icon-btn menu-toggle"
+              aria-label="메뉴 열기"
+              aria-expanded="false"
+              aria-controls="menu-panel"
+            >
+              <svg aria-hidden="true"><use href="#icon-menu" /></svg>
+            </button>
+            <a href="#" class="header__login">로그인</a>
+            <button type="button" class="icon-btn" aria-label="검색">
+              <svg aria-hidden="true"><use href="#icon-search" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 햄버거 메뉴 패널 -->
+      <nav class="menu-panel" id="menu-panel" aria-label="전체 메뉴">
+        <ul class="container menu-panel__list">
+          <li class="menu-panel__item">
+            <a href="#brands" class="menu-panel__link">추천 브랜드</a>
+          </li>
+          <li class="menu-panel__item">
+            <a href="#intro" class="menu-panel__link">소개</a>
+          </li>
+          <li class="menu-panel__item">
+            <a href="#cta" class="menu-panel__link">오늘의 코디</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- =====================================================
+         2. 메인 배너 (Hero)
+         ===================================================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div class="hero__text">
+            <p class="hero__eyebrow">
+              시간, 장소, 그리고 모든 상황 /&nbsp; Make and Create your taste.
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              지금 여기에서,<br />당신을 뽐내다.
+            </h1>
+            <p class="hero__desc">
+              다양한 브랜드와 함께 하는 당신의 취향 만들기
+            </p>
+            <a href="#brands" class="btn btn--dark">
+              오늘의 추천 브랜드 확인
+              <svg class="btn__icon" aria-hidden="true">
+                <use href="#icon-arrow" />
+              </svg>
+            </a>
+          </div>
+
+          <figure class="hero__visual">
+            <img
+              src="images/hero-style.jpg"
+              width="545"
+              height="778"
+              alt="STYLE 매거진 콜라주 - 블랙 재킷과 베이지 와이드 팬츠를 입은 모델, 시계, 니트, 셔츠, 로퍼"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         3. 콘텐츠 영역 : T.P.O 소개
+         ===================================================== -->
+      <section class="intro" id="intro" aria-labelledby="intro-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-head__eyebrow">
+              시간, 장소, 그리고 모든 상황 / Make and Create your taste.
+            </p>
+            <h2 class="section-head__title" id="intro-title">
+              T.P.O를 소개합니다
+            </h2>
+            <p class="section-head__desc">
+              Time · Place · Occasion. 지금 이 순간, 이 장소, 이 상황에 어울리는
+              스타일을<br class="pc-only" />
+              다양한 브랜드와 함께 제안하는 패션 큐레이션 서비스예요.
+            </p>
+          </div>
+
+          <h3 class="intro__subtitle">T.P.O가 담고 있는 세 가지</h3>
+
+          <!-- T.P.O 카드 3개 : 색상은 bg-green / bg-red / bg-brown 클래스로 지정 -->
+          <ul class="tpo-list">
+            <li class="tpo-card">
+              <div class="tpo-card__visual bg-green">
+                <span class="tpo-card__label">NO.01 · TIME</span>
+                <span class="tpo-card__letter" aria-hidden="true">T</span>
+              </div>
+              <div class="tpo-card__body">
+                <h4 class="tpo-card__title">시간</h4>
+                <p class="tpo-card__desc">
+                  바쁜 아침과 느긋한 주말 오후처럼, 하루의 시간대에 맞는
+                  스타일을 제안해요.
+                </p>
+              </div>
+            </li>
+            <li class="tpo-card">
+              <div class="tpo-card__visual bg-red">
+                <span class="tpo-card__label">NO.02 · PLACE</span>
+                <span class="tpo-card__letter" aria-hidden="true">P</span>
+              </div>
+              <div class="tpo-card__body">
+                <h4 class="tpo-card__title">장소</h4>
+                <p class="tpo-card__desc">
+                  캠퍼스, 일터, 여행지, 모임 자리까지. 가는 곳의 분위기에
+                  어울리는 브랜드를 골라요.
+                </p>
+              </div>
+            </li>
+            <li class="tpo-card">
+              <div class="tpo-card__visual bg-brown">
+                <span class="tpo-card__label">NO.03 · OCCASION</span>
+                <span class="tpo-card__letter" aria-hidden="true">O</span>
+              </div>
+              <div class="tpo-card__body">
+                <h4 class="tpo-card__title">상황</h4>
+                <p class="tpo-card__desc">
+                  특별한 날도, 평범한 하루도. 모든 상황에서 나다움을 잃지 않도록
+                  도와요.
+                </p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- 이런 경험을 만들어요 -->
+          <div class="experience">
+            <h3 class="experience__title">이런 경험을 만들어요</h3>
+            <ol class="experience__list">
+              <li class="experience__item">
+                <span class="experience__num">01</span>
+                <strong class="experience__name">추천 브랜드</strong>
+                <p class="experience__desc">
+                  스트리트, 캐주얼, 베이직, 스포츠. 부담 없는 가격대의 브랜드를
+                  스타일별로 모아 보여줘요.
+                </p>
+              </li>
+              <li class="experience__item">
+                <span class="experience__num">02</span>
+                <strong class="experience__name">오늘의 코디</strong>
+                <p class="experience__desc">
+                  오늘의 시간과 장소, 상황에 맞춘 코디 아이디어를 만나볼 수
+                  있어요.
+                </p>
+              </li>
+              <li class="experience__item">
+                <span class="experience__num">03</span>
+                <strong class="experience__name">나만의 taste</strong>
+                <p class="experience__desc">
+                  정답이 없는 스타일. 무엇에게도 구애받지 않고 오직 나만의
+                  취향을 만들어 가요.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         4. 콘텐츠 영역 : CTA 박스
+         ===================================================== -->
+      <section class="cta" id="cta" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta__box">
+            <p class="cta__eyebrow">
+              무엇에게도 구애받지 않는, 오직 당신만의 taste
+            </p>
+            <h2 class="cta__title" id="cta-title">
+              지금 여기에서,<br />당신을 뽐내다.
+            </h2>
+            <a href="#brands" class="btn btn--light">
+              오늘의 추천 브랜드 확인
+              <svg class="btn__icon" aria-hidden="true">
+                <use href="#icon-arrow" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         5. 상품카드 영역 : 오늘의 추천 브랜드
+         - 카드 추가 방법 : <li class="brand-card"> 블록을 복사해서 내용만 바꾸세요.
+         - data-category 값(street / casual / basic)이 필터 버튼과 연결됩니다.
+         ===================================================== -->
+      <section class="brands" id="brands" aria-labelledby="brands-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-head__eyebrow">
+              시간, 장소, 그리고 모든 상황 / Make and Create your taste.
+            </p>
+            <h2 class="section-head__title" id="brands-title">
+              오늘의 추천 브랜드
+            </h2>
+            <p class="section-head__desc">
+              다양한 브랜드와 함께 하는 당신의 취향 만들기
+            </p>
+          </div>
+
+          <!-- 필터 칩 : data-filter 값과 카드의 data-category 값이 같으면 보여줍니다 -->
+          <div class="filter" role="group" aria-label="브랜드 스타일 필터">
+            <button
+              type="button"
+              class="filter__chip is-active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              전체
+            </button>
+            <button
+              type="button"
+              class="filter__chip"
+              data-filter="street"
+              aria-pressed="false"
+            >
+              스트리트
+            </button>
+            <button
+              type="button"
+              class="filter__chip"
+              data-filter="casual"
+              aria-pressed="false"
+            >
+              캐주얼
+            </button>
+            <button
+              type="button"
+              class="filter__chip"
+              data-filter="basic"
+              aria-pressed="false"
+            >
+              베이직
+            </button>
+          </div>
+
+          <p class="brands__count" aria-live="polite">
+            총 <span id="brand-count">8</span>개 브랜드
+          </p>
+
+          <ul class="brand-list">
+            <li class="brand-card" data-category="street">
+              <div class="brand-card__visual bg-black">
+                <span class="brand-card__no">NO.01</span>
+                <span class="brand-card__letter" aria-hidden="true">S</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">스트리트</p>
+                <h3 class="brand-card__name">Stüssy</h3>
+                <p class="brand-card__desc">
+                  그래픽 티셔츠와 후디 중심의 스트리트웨어
+                </p>
+                <a
+                  href="https://kr.stussy.com/"
+                  class="brand-card__button"
+                  target="_blank"
+                  >브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <!-- data-mobile-last : 태블릿·모바일 시안에서 맨 마지막에 배치되는 카드 -->
+            <li class="brand-card" data-category="casual" data-mobile-last>
+              <div class="brand-card__visual bg-brown">
+                <span class="brand-card__no">NO.02</span>
+                <span class="brand-card__letter" aria-hidden="true">B</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">캐주얼</p>
+                <h3 class="brand-card__name">Brown Breath</h3>
+                <p class="brand-card__desc">편안하게 입는 데일리 캐주얼</p>
+                <a
+                  href="https://brownbreath.com/"
+                  class="brand-card__button"
+                  target="_blank"
+                >
+                  브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="brand-card" data-category="street">
+              <div class="brand-card__visual bg-red">
+                <span class="brand-card__no">NO.03</span>
+                <span class="brand-card__letter" aria-hidden="true">C</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">스트리트</p>
+                <h3 class="brand-card__name">Covernat</h3>
+                <p class="brand-card__desc">
+                  로고 포인트가 있는 데일리 스트리트웨어
+                </p>
+                <a
+                  href="https://www.covernat.co.kr/"
+                  class="brand-card__button"
+                  target="_blank"
+                >
+                  브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="brand-card" data-category="street">
+              <div class="brand-card__visual bg-green">
+                <span class="brand-card__no">NO.04</span>
+                <span class="brand-card__letter" aria-hidden="true">T</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">스트리트</p>
+                <h3 class="brand-card__name">thisisneverthat</h3>
+                <p class="brand-card__desc">심플한 로고의 스트리트 캐주얼</p>
+                <a
+                  href="https://thisisneverthat.com/"
+                  class="brand-card__button"
+                  target="_blank"
+                >
+                  브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="brand-card" data-category="basic">
+              <div class="brand-card__visual bg-ivory">
+                <span class="brand-card__no">NO.05</span>
+                <span class="brand-card__letter" aria-hidden="true">M</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">베이직</p>
+                <h3 class="brand-card__name">Musinsa Standard</h3>
+                <p class="brand-card__desc">합리적인 가격의 기본 아이템</p>
+                <a
+                  href="https://www.musinsa.com/brand/musinsastandard?gf=A"
+                  class="brand-card__button"
+                  target="_blank"
+                >
+                  브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="brand-card" data-category="basic">
+              <div class="brand-card__visual bg-cream">
+                <span class="brand-card__no">NO.06</span>
+                <span class="brand-card__letter" aria-hidden="true">U</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">베이직</p>
+                <h3 class="brand-card__name">UNIQLO</h3>
+                <p class="brand-card__desc">기본 아이템 중심의 데일리웨어</p>
+                <a href="#" class="brand-card__button"
+                  >브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="brand-card" data-category="basic">
+              <div class="brand-card__visual bg-taupe">
+                <span class="brand-card__no">NO.07</span>
+                <span class="brand-card__letter" aria-hidden="true">S</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">베이직</p>
+                <h3 class="brand-card__name">SPAO</h3>
+                <p class="brand-card__desc">
+                  트렌드를 빠르게 담은 데일리 SPA 브랜드
+                </p>
+                <a href="#" class="brand-card__button"
+                  >브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="brand-card" data-category="casual">
+              <div class="brand-card__visual bg-charcoal">
+                <span class="brand-card__no">NO.08</span>
+                <span class="brand-card__letter" aria-hidden="true">I</span>
+              </div>
+              <div class="brand-card__body">
+                <p class="brand-card__category">캐주얼</p>
+                <h3 class="brand-card__name">IAB STUDIO</h3>
+                <p class="brand-card__desc">
+                  맨투맨과 후디 중심의 스포티 캐주얼
+                </p>
+                <a href="#" class="brand-card__button"
+                  >브랜드 보기
+                  <svg class="btn__icon" aria-hidden="true">
+                    <use href="#icon-arrow" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+
+          <p class="brands__empty" id="brands-empty" hidden>
+            해당 스타일의 브랜드가 없어요.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+       6. 푸터 (Footer)
+       ===================================================== -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text">
+          무엇에게도 구애받지 않는, 오직 당신만의 taste · © T.P.O
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

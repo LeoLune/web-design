@@ -1,0 +1,244 @@
+/* =========================================================
+   responsive.css
+   - 태블릿 / 모바일에서 바뀌는 "배치(레이아웃)"만 모아둔 파일
+   - 글자 크기·간격 같은 값은 variables.css의 미디어쿼리에서 자동으로 바뀝니다.
+   - Tablet : 768px ~ 1023px  /  Mobile : 767px 이하
+   ========================================================= */
+
+
+/* =========================================================
+   Tablet (1023px 이하)
+   ========================================================= */
+@media (max-width: 1023px) {
+
+  /* ---------- 헤더 : 텍스트 메뉴 숨기고 햄버거 메뉴 사용 ---------- */
+  .gnb {
+    display: none;
+  }
+
+  .header__right {
+    gap: 0;
+  }
+
+  /* PC에서만 쓰는 줄바꿈 제거 */
+  .pc-only {
+    display: none;
+  }
+
+  /* ---------- 메인 배너 : 텍스트 가운데 정렬, 이미지는 아래로 ---------- */
+  .hero {
+    padding-block: 3.5rem 4.25rem; /* 56px / 68px */
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: var(--gap-xl);
+  }
+
+  .hero__title {
+    line-height: 1.17;
+    margin-bottom: var(--gap-xl);
+  }
+
+  .hero__visual {
+    width: 100%;
+    max-width: 34.0625rem; /* 545px */
+    margin: var(--gap-2xl) auto 0;
+  }
+
+  /* ---------- T.P.O 카드 : 1열로 쌓기 ---------- */
+  .intro__subtitle {
+    margin-top: 5.5rem;
+  }
+
+  .tpo-list {
+    grid-template-columns: 1fr;
+    gap: var(--gap-xs);
+  }
+
+  /* ---------- 경험 목록 : 번호 숨기고 2열(제목/설명) ---------- */
+  .experience__item {
+    grid-template-columns: 11.875rem 1fr; /* 190px / 나머지 */
+    align-items: start;
+  }
+
+  .experience__num {
+    display: none;
+  }
+
+  /* ---------- 브랜드 카드 : 1열로 쌓기 ---------- */
+  .brand-list {
+    grid-template-columns: 1fr;
+    gap: var(--gap-xs);
+  }
+
+  /* 시안 순서 : 태블릿·모바일에서는 Brown Breath(NO.02)가 맨 마지막 */
+  .brand-card[data-mobile-last] {
+    order: 1;
+  }
+
+  .brand-card:hover {
+    transform: none; /* 1열 레이아웃에서는 떠오름 효과 대신 그림자만 */
+  }
+}
+
+
+/* =========================================================
+   Mobile (767px 이하, 기준 390px)
+   ========================================================= */
+@media (max-width: 767px) {
+
+  /* ---------- 헤더 ---------- */
+  .header__utils {
+    gap: 0;
+  }
+
+  .header__login {
+    font-size: var(--font-body-sm);
+    padding-inline: var(--gap-sm);
+  }
+
+  .menu-panel__link {
+    font-size: var(--font-body-lg);
+  }
+
+  /* ---------- 메인 배너 : 왼쪽 정렬, 버튼 가로 꽉 차게 ---------- */
+  .hero {
+    padding-block: var(--gap-4xl) var(--gap-4xl);
+  }
+
+  .hero__inner {
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: var(--gap-lg);
+  }
+
+  .hero__title {
+    margin-bottom: var(--gap-md);
+  }
+
+  .hero__desc {
+    margin-bottom: var(--gap-3xl);
+  }
+
+  .btn--dark {
+    width: 100%;
+  }
+
+  .hero__visual {
+    max-width: none;
+    margin-top: var(--gap-3xl);
+  }
+
+  /* ---------- T.P.O 소개 ---------- */
+  .intro {
+    padding-top: var(--section-spacing);
+  }
+
+  .section-head__eyebrow {
+    margin-bottom: var(--gap-lg);
+  }
+
+  .section-head__title {
+    margin-bottom: var(--gap-md);
+  }
+
+  .intro__subtitle {
+    margin-top: var(--gap-4xl);
+  }
+
+  .tpo-list {
+    gap: var(--gap-md);
+  }
+
+  .tpo-card__body {
+    padding-bottom: var(--gap-xl);
+  }
+
+  /* ---------- 경험 목록 : 좁은 화면에 맞게 제목 열 축소 ---------- */
+  .experience__list {
+    padding-inline: var(--gap-md);
+  }
+
+  .experience__item {
+    grid-template-columns: 5.25rem 1fr;
+    gap: var(--gap-md);
+    min-height: auto;
+  }
+
+  .experience__name {
+    font-size: var(--font-body-sm);
+  }
+
+  .experience__desc {
+    font-size: var(--font-body-sm);
+    line-height: 1.6;
+  }
+
+  /* ---------- CTA 박스 ---------- */
+  .cta {
+    padding-top: var(--gap-sm);
+  }
+
+  .cta__box {
+    min-height: auto;
+    padding: var(--gap-3xl) var(--gap-2xl);
+  }
+
+  .cta__eyebrow {
+    font-size: var(--font-caption);
+    margin-bottom: var(--gap-lg);
+  }
+
+  .cta__title {
+    font-size: var(--font-h2);
+    margin-bottom: var(--gap-xl);
+  }
+
+  .btn--light {
+    width: 100%;
+    font-size: var(--font-body-lg);
+  }
+
+  /* ---------- 브랜드 영역 ---------- */
+  .brands {
+    padding-top: var(--section-spacing);
+  }
+
+  .filter {
+    gap: var(--gap-sm);
+    margin-top: var(--gap-3xl);
+  }
+
+  .filter__chip {
+    height: 2.25rem;
+    padding-inline: var(--gap-md);
+    font-size: var(--font-body-sm);
+  }
+
+  .brands__count {
+    font-size: var(--font-caption);
+    margin-block: var(--gap-sm) var(--gap-lg);
+  }
+
+  .brand-list {
+    gap: var(--gap-md);
+  }
+
+  /* ---------- 푸터 ---------- */
+  .footer {
+    padding-block: var(--gap-3xl);
+  }
+
+  .footer__text {
+    font-size: var(--font-body-sm);
+  }
+}

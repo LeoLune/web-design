@@ -1,0 +1,565 @@
+/* =========================================================
+   style.css
+   - 각 영역(헤더 / 메인배너 / 소개 콘텐츠 / CTA / 상품카드 / 푸터)의 스타일
+   - Desktop(1920px 시안) 기준으로 작성하고,
+     태블릿·모바일 변경 사항은 responsive.css에 따로 모았습니다.
+   - 클래스 이름은 BEM 방식 : 블록__요소--상태 (예: brand-card__button)
+   ========================================================= */
+
+
+/* =========================================================
+   공통 컴포넌트 : 버튼
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-md);
+  font-size: var(--font-button);
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn:active {
+  transform: translateY(1px); /* 누를 때 살짝 눌리는 느낌 */
+}
+
+.btn__icon {
+  width: var(--md);
+  height: var(--md);
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+/* 마우스를 올리면 화살표가 오른쪽 위로 살짝 이동 */
+.btn:hover .btn__icon {
+  transform: translate(2px, -2px);
+}
+
+/* 다크 그린 버튼 (메인 배너) */
+.btn--dark {
+  width: 18.75rem;     /* 300px */
+  height: 4.375rem;    /* 70px */
+  background-color: var(--color-button-dark);
+  color: var(--color-text-light);
+}
+
+.btn--dark:hover {
+  background-color: var(--color-button-dark-hover);
+}
+
+/* 밝은 베이지 버튼 (CTA 박스) */
+.btn--light {
+  width: 18.75rem;     /* 300px */
+  height: 3.625rem;    /* 58px */
+  background-color: var(--color-button-light);
+  color: var(--color-black);
+}
+
+.btn--light:hover {
+  background-color: var(--color-button-light-hover);
+}
+
+
+/* =========================================================
+   공통 : 섹션 머리말 (작은 문구 + 큰 제목 + 설명)
+   ========================================================= */
+.section-head__eyebrow {
+  font-size: var(--font-body-sm);
+  margin-bottom: var(--gap-lg);
+}
+
+.section-head__title {
+  font-size: var(--font-display);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--gap-xl);
+}
+
+.section-head__desc {
+  font-size: var(--font-body-lg);
+  line-height: 1.2;
+}
+
+
+/* =========================================================
+   1. 헤더 (Header)
+   ========================================================= */
+.header {
+  position: sticky;   /* 스크롤해도 화면 위에 고정 */
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-base);
+  color: var(--color-black);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.header__logo {
+  font-family: var(--font-label);
+  font-size: var(--font-header-logo);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+}
+
+/* PC용 텍스트 메뉴 */
+.gnb {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+}
+
+.gnb__link {
+  font-size: var(--font-body-xl);
+  transition: opacity var(--transition);
+}
+
+.gnb__link:hover {
+  opacity: 0.6;
+}
+
+/* 현재 선택된 메뉴 (추천 브랜드) */
+.gnb__link.is-active {
+  font-weight: 700;
+}
+
+.header__utils {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+/* 햄버거 · 검색 아이콘 버튼 : 터치 영역(--touch) 확보 */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition);
+}
+
+.icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.icon-btn svg {
+  width: var(--lg);
+  height: var(--lg);
+}
+
+.header__login {
+  font-size: var(--font-body-xl);
+  padding-inline: var(--gap-xs);
+  transition: opacity var(--transition);
+}
+
+.header__login:hover {
+  opacity: 0.6;
+}
+
+/* 햄버거 버튼을 누르면 열리는 메뉴 패널 */
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--border-default);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  display: none; /* 기본은 숨김, .is-open 일 때 보임 */
+}
+
+.menu-panel.is-open {
+  display: block;
+}
+
+.menu-panel__list {
+  padding-block: var(--gap-md);
+}
+
+.menu-panel__link {
+  display: block;
+  padding: var(--gap-md) 0;
+  font-size: var(--font-body-lg);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.menu-panel__item:last-child .menu-panel__link {
+  border-bottom: 0;
+}
+
+.menu-panel__link:hover {
+  color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   2. 메인 배너 (Hero)
+   ========================================================= */
+.hero {
+  background-color: var(--color-hero-bg);
+  color: var(--color-black);
+  padding-block: 5.75rem 3.75rem; /* 시안 : 위 92px / 아래 60px */
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.hero__eyebrow {
+  font-size: var(--font-body-sm);
+  margin-bottom: var(--gap-xl);
+}
+
+.hero__title {
+  font-size: var(--font-display);
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--gap-xl);
+}
+
+.hero__desc {
+  font-size: var(--font-body-lg);
+  margin-bottom: var(--gap-2xl);
+}
+
+/* 오른쪽 STYLE 이미지 */
+.hero__visual {
+  width: 34.0625rem;          /* 545px */
+  margin-right: 7.0625rem;    /* 시안의 오른쪽 여백 113px */
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.hero__visual img {
+  width: 100%;
+  aspect-ratio: 545 / 778;
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   3. 콘텐츠 영역 : T.P.O 소개 (Intro)
+   ========================================================= */
+.intro {
+  padding-top: 4.5rem; /* 72px */
+}
+
+.intro__subtitle {
+  font-size: var(--font-body-lg);
+  font-weight: 400;
+  margin-top: 6.25rem;  /* 100px */
+  margin-bottom: var(--gap-lg);
+}
+
+/* T.P.O 세 가지 카드 목록 */
+.tpo-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-lg);
+}
+
+.tpo-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--color-dark-surface);
+}
+
+/* 카드 상단 컬러 블록 */
+.tpo-card__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 15rem; /* 240px */
+  padding: var(--gap-lg) var(--gap-xl) var(--gap-md);
+  padding-left: 1.25rem;
+}
+
+.tpo-card__label,
+.brand-card__no {
+  font-family: var(--font-label);
+  font-size: var(--font-caption);
+  letter-spacing: 0.12em;
+  color: var(--color-text-light);
+}
+
+.tpo-card__letter,
+.brand-card__letter {
+  font-family: var(--font-label);
+  font-size: var(--font-card-letter);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text-light);
+}
+
+.tpo-card__body {
+  padding: var(--gap-lg) 1.25rem 2.25rem;
+}
+
+.tpo-card__title {
+  font-size: var(--font-body-lg);
+  margin-bottom: var(--gap-sm);
+}
+
+.tpo-card__desc {
+  font-size: var(--font-body-sm);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  max-width: 23rem;
+}
+
+/* 카드 컬러 (HTML에서 클래스만 바꾸면 색 변경 가능) */
+.bg-green    { background-color: var(--card-green); }
+.bg-red      { background-color: var(--card-red); }
+.bg-brown    { background-color: var(--card-brown); }
+.bg-black    { background-color: var(--card-black); }
+.bg-ivory    { background-color: var(--card-ivory); }
+.bg-cream    { background-color: var(--card-cream); }
+.bg-taupe    { background-color: var(--card-taupe); }
+.bg-charcoal { background-color: var(--card-charcoal); }
+
+/* 밝은 배경 카드는 글자를 어둡게 */
+.bg-ivory .brand-card__no,
+.bg-cream .brand-card__no,
+.bg-taupe .brand-card__no {
+  color: var(--color-black);
+}
+
+.bg-ivory .brand-card__letter,
+.bg-cream .brand-card__letter,
+.bg-taupe .brand-card__letter {
+  color: var(--card-green);
+}
+
+/* 이런 경험을 만들어요 */
+.experience {
+  margin-top: var(--gap-2xl);
+}
+
+.experience__title {
+  font-size: var(--font-body-lg);
+  margin-bottom: var(--gap-lg);
+}
+
+.experience__list {
+  background-color: var(--color-dark-surface);
+  border-radius: var(--radius-xl);
+  padding-inline: var(--gap-xl);
+}
+
+.experience__item {
+  display: grid;
+  grid-template-columns: 5.5rem 15.25rem 1fr; /* 번호 / 제목 / 설명 */
+  align-items: center;
+  min-height: 5.75rem; /* 92px */
+  padding-block: var(--gap-md);
+  border-bottom: 1px solid var(--color-line-dark);
+}
+
+.experience__item:last-child {
+  border-bottom: 0;
+}
+
+.experience__num {
+  font-family: var(--font-label);
+  font-size: var(--font-body-sm);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.experience__name {
+  font-size: var(--font-body-xl);
+  font-weight: 700;
+}
+
+.experience__desc {
+  font-size: var(--font-body);
+  color: var(--color-text-muted);
+}
+
+
+/* =========================================================
+   4. 콘텐츠 영역 : CTA 박스
+   ========================================================= */
+.cta {
+  padding-top: 9.5rem; /* 시안 : 경험 목록과 CTA 사이 152px */
+}
+
+.cta__box {
+  background-color: var(--color-dark-surface);
+  border-radius: var(--radius-xl);
+  padding: 4.5rem var(--gap-3xl) var(--gap-3xl);
+  min-height: 26.25rem; /* 420px */
+}
+
+.cta__eyebrow {
+  font-size: var(--font-body-sm);
+  margin-bottom: var(--gap-2xl);
+}
+
+.cta__title {
+  font-size: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--gap-xl);
+}
+
+
+/* =========================================================
+   5. 상품카드 영역 : 오늘의 추천 브랜드
+   ========================================================= */
+.brands {
+  padding-top: 4.5rem;
+  padding-bottom: var(--gap-3xl);
+}
+
+/* 필터 칩 (전체 / 스트리트 / 캐주얼 / 베이직) */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-md);
+  margin-top: var(--gap-3xl);
+}
+
+.filter__chip {
+  height: 2.5rem;
+  padding-inline: 1.375rem;
+  font-size: var(--font-body);
+  border: 1px solid var(--color-line-chip);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filter__chip:hover {
+  border-color: var(--color-button-light);
+}
+
+/* 선택된 칩 */
+.filter__chip.is-active {
+  background-color: var(--color-button-light);
+  border-color: var(--color-button-light);
+  color: var(--color-black);
+}
+
+.brands__count {
+  font-size: var(--font-body-sm);
+  margin-block: var(--gap-lg);
+}
+
+/* 브랜드 카드 목록 : PC 4열 */
+.brand-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-lg);
+}
+
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--color-dark-surface);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* 카드 인터랙션 : 살짝 떠오르는 효과 */
+.brand-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* 필터로 숨겨진 카드 */
+.brand-card[hidden] {
+  display: none;
+}
+
+.brand-card__visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 23.5625rem; /* 377px */
+  padding: var(--gap-lg) 1.25rem var(--gap-md);
+}
+
+.brand-card__body {
+  padding: var(--gap-lg) 1.25rem 2.375rem;
+}
+
+.brand-card__category {
+  font-size: var(--font-body-sm);
+  color: var(--color-text-muted);
+}
+
+.brand-card__name {
+  font-size: var(--font-h4);
+  margin-block: var(--gap-xs);
+}
+
+.brand-card__desc {
+  font-size: 0.8125rem; /* 13px */
+  color: var(--color-text-muted);
+  margin-bottom: var(--gap-sm);
+}
+
+.brand-card__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 2.9375rem; /* 47px */
+  padding-inline: 1.125rem;
+  font-size: var(--font-button);
+  color: var(--color-black);
+  background-color: var(--color-button-light);
+  border-radius: var(--radius-xs);
+  transition: background-color var(--transition);
+}
+
+.brand-card__button:hover {
+  background-color: var(--color-button-light-hover);
+}
+
+.brand-card__button .btn__icon {
+  width: var(--sm);
+  height: var(--sm);
+}
+
+.brand-card__button:hover .btn__icon {
+  transform: translate(2px, -2px);
+}
+
+/* 필터 결과가 없을 때 메시지 */
+.brands__empty {
+  padding-block: var(--gap-3xl);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+
+/* =========================================================
+   6. 푸터 (Footer)
+   ========================================================= */
+.footer {
+  background-color: var(--color-footer-bg);
+  padding-block: 2.75rem; /* 44px */
+}
+
+.footer__text {
+  font-size: var(--font-body-sm);
+}
