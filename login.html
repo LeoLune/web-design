@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로그인 | T.P.O</title>
+    <meta
+      name="description"
+      content="T.P.O에 로그인하고 시간, 장소, 상황에 맞는 나만의 taste를 만들어 보세요."
+    />
+
+    <!-- 웹폰트 : 메인 페이지와 동일 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 공통 CSS(변수 → 기본 → 스타일 → 반응형) + 로그인 페이지 전용 CSS -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body class="page-login">
+    <!-- 아이콘 모음 -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path
+          d="M7 17 17 7M8 7h9v9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path
+          d="M4 6h16M4 12h16M4 18h16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path
+          d="M6 6l12 12M18 6 6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle
+          cx="11"
+          cy="11"
+          r="7.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="m20.5 20.5-4-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path
+          d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+        <circle
+          cx="12"
+          cy="12"
+          r="3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="icon-eye-off" viewBox="0 0 24 24">
+        <path
+          d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <!-- =====================================================
+       1. 헤더 (메인 페이지와 동일한 구성)
+       ===================================================== -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="index.html" class="header__logo" aria-label="T.P.O 홈"
+          >T.P.O</a
+        >
+
+        <div class="header__right">
+          <nav class="gnb" aria-label="주요 메뉴">
+            <a href="index.html#brands" class="gnb__link">추천 브랜드</a>
+            <a href="index.html#intro" class="gnb__link">소개</a>
+            <a href="index.html#cta" class="gnb__link">오늘의 코디</a>
+          </nav>
+
+          <div class="header__utils">
+            <button
+              type="button"
+              class="icon-btn menu-toggle"
+              aria-label="메뉴 열기"
+              aria-expanded="false"
+              aria-controls="menu-panel"
+            >
+              <svg aria-hidden="true"><use href="#icon-menu" /></svg>
+            </button>
+            <!-- 현재 페이지 표시 -->
+            <a
+              href="https://agent-6b1b8b36ac37f09e4029--tpo-shopping-landing.netlify.app/login"
+              class="header__login is-current"
+              aria-current="page"
+              >로그인</a
+            >
+            <button type="button" class="icon-btn search-btn" aria-label="검색">
+              <svg aria-hidden="true"><use href="#icon-search" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="menu-panel" id="menu-panel" aria-label="전체 메뉴">
+        <ul class="container menu-panel__list">
+          <li class="menu-panel__item">
+            <a href="index.html#brands" class="menu-panel__link">추천 브랜드</a>
+          </li>
+          <li class="menu-panel__item">
+            <a href="index.html#intro" class="menu-panel__link">소개</a>
+          </li>
+          <li class="menu-panel__item">
+            <a href="index.html#cta" class="menu-panel__link">오늘의 코디</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- =====================================================
+       2. 로그인 영역
+       - 왼쪽 : 메인 배너와 같은 베이지 배경 + 이미지 (태블릿·모바일에서는 위쪽 띠 배너로 축소)
+       - 오른쪽 : 다크 브라운 배경 위 로그인 폼
+       ===================================================== -->
+    <main class="login">
+      <section class="login__visual" aria-hidden="true">
+        <div class="login__visual-text">
+          <p class="hero__eyebrow login__eyebrow">
+            시간, 장소, 그리고 모든 상황 /&nbsp; Make and Create your taste.
+          </p>
+          <p class="login__visual-title">다시 만나서<br />반가워요.</p>
+          <p class="login__visual-desc">
+            로그인하고 오늘의 T.P.O에 맞는<br class="pc-only" />
+            추천 브랜드와 코디를 받아보세요.
+          </p>
+        </div>
+        <figure class="login__visual-image">
+          <img src="images/hero-style.jpg" width="545" height="778" alt="" />
+        </figure>
+      </section>
+
+      <section class="login__panel" aria-labelledby="login-title">
+        <div class="login__box">
+          <p class="login__label">LOGIN</p>
+          <h1 class="login__title" id="login-title">로그인</h1>
+          <p class="login__desc">T.P.O 계정으로 나만의 taste를 이어가세요.</p>
+
+          <!-- novalidate : 브라우저 기본 말풍선 대신 아래 안내 문구로 오류를 보여줍니다 -->
+          <form class="login-form" id="login-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="login-email">이메일</label>
+              <input
+                class="field__input"
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="example@tpo.com"
+                autocomplete="email"
+                required
+                aria-describedby="login-email-error"
+              />
+              <p
+                class="field__error"
+                id="login-email-error"
+                aria-live="polite"
+              ></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="login-password">비밀번호</label>
+              <div class="field__control">
+                <input
+                  class="field__input"
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  placeholder="8자 이상 입력"
+                  autocomplete="current-password"
+                  required
+                  minlength="8"
+                  aria-describedby="login-password-error"
+                />
+                <!-- 비밀번호 보기/숨기기 버튼 -->
+                <button
+                  type="button"
+                  class="field__toggle"
+                  id="password-toggle"
+                  aria-label="비밀번호 보기"
+                  aria-pressed="false"
+                >
+                  <svg aria-hidden="true"><use href="#icon-eye" /></svg>
+                </button>
+              </div>
+              <p
+                class="field__error"
+                id="login-password-error"
+                aria-live="polite"
+              ></p>
+            </div>
+
+            <div class="login-form__options">
+              <label class="checkbox">
+                <input
+                  type="checkbox"
+                  name="remember"
+                  class="checkbox__input"
+                />
+                <span class="checkbox__box" aria-hidden="true"></span>
+                로그인 상태 유지
+              </label>
+              <a href="#" class="login-form__link">아이디 · 비밀번호 찾기</a>
+            </div>
+
+            <button type="submit" class="btn btn--light login-form__submit">
+              로그인
+              <svg class="btn__icon" aria-hidden="true">
+                <use href="#icon-arrow" />
+              </svg>
+            </button>
+
+            <p
+              class="login-form__status"
+              id="login-status"
+              role="status"
+              hidden
+            ></p>
+          </form>
+
+          <!-- 간편 로그인 -->
+          <div class="divider"><span>또는 간편 로그인</span></div>
+          <div class="social">
+            <button type="button" class="social__btn">카카오</button>
+            <button type="button" class="social__btn">네이버</button>
+            <button type="button" class="social__btn">Google</button>
+          </div>
+
+          <p class="login__signup">
+            아직 T.P.O 회원이 아니신가요?
+            <a href="#" class="login__signup-link">회원가입</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+       3. 푸터 (메인 페이지와 동일)
+       ===================================================== -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text">
+          무엇에게도 구애받지 않는, 오직 당신만의 taste · © T.P.O
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

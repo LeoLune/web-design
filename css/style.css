@@ -6,7 +6,6 @@
    - 클래스 이름은 BEM 방식 : 블록__요소--상태 (예: brand-card__button)
    ========================================================= */
 
-
 /* =========================================================
    공통 컴포넌트 : 버튼
    ========================================================= */
@@ -18,7 +17,9 @@
   font-size: var(--font-button);
   font-weight: 500;
   border-radius: var(--radius-xs);
-  transition: background-color var(--transition), transform var(--transition);
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
 }
 
 .btn:active {
@@ -39,8 +40,8 @@
 
 /* 다크 그린 버튼 (메인 배너) */
 .btn--dark {
-  width: 18.75rem;     /* 300px */
-  height: 4.375rem;    /* 70px */
+  width: 18.75rem; /* 300px */
+  height: 4.375rem; /* 70px */
   background-color: var(--color-button-dark);
   color: var(--color-text-light);
 }
@@ -51,8 +52,8 @@
 
 /* 밝은 베이지 버튼 (CTA 박스) */
 .btn--light {
-  width: 18.75rem;     /* 300px */
-  height: 3.625rem;    /* 58px */
+  width: 18.75rem; /* 300px */
+  height: 3.625rem; /* 58px */
   background-color: var(--color-button-light);
   color: var(--color-black);
 }
@@ -60,7 +61,6 @@
 .btn--light:hover {
   background-color: var(--color-button-light-hover);
 }
-
 
 /* =========================================================
    공통 : 섹션 머리말 (작은 문구 + 큰 제목 + 설명)
@@ -81,12 +81,11 @@
   line-height: 1.2;
 }
 
-
 /* =========================================================
    1. 헤더 (Header)
    ========================================================= */
 .header {
-  position: sticky;   /* 스크롤해도 화면 위에 고정 */
+  position: sticky; /* 스크롤해도 화면 위에 고정 */
   top: 0;
   z-index: 100;
   background-color: var(--bg-base);
@@ -205,7 +204,6 @@
   color: var(--text-secondary);
 }
 
-
 /* =========================================================
    2. 메인 배너 (Hero)
    ========================================================= */
@@ -240,18 +238,17 @@
 
 /* 오른쪽 STYLE 이미지 */
 .hero__visual {
-  width: 34.0625rem;          /* 545px */
-  margin-right: 7.0625rem;    /* 시안의 오른쪽 여백 113px */
+  width: 30.0625rem; /* 481px */
+  margin-right: 7.0625rem; /* 시안의 오른쪽 여백 113px */
   border-radius: var(--radius-xl);
   overflow: hidden;
 }
 
 .hero__visual img {
   width: 100%;
-  aspect-ratio: 545 / 778;
+  aspect-ratio: 481 / 778;
   object-fit: cover;
 }
-
 
 /* =========================================================
    3. 콘텐츠 영역 : T.P.O 소개 (Intro)
@@ -263,7 +260,7 @@
 .intro__subtitle {
   font-size: var(--font-body-lg);
   font-weight: 400;
-  margin-top: 6.25rem;  /* 100px */
+  margin-top: 6.25rem; /* 100px */
   margin-bottom: var(--gap-lg);
 }
 
@@ -325,14 +322,30 @@
 }
 
 /* 카드 컬러 (HTML에서 클래스만 바꾸면 색 변경 가능) */
-.bg-green    { background-color: var(--card-green); }
-.bg-red      { background-color: var(--card-red); }
-.bg-brown    { background-color: var(--card-brown); }
-.bg-black    { background-color: var(--card-black); }
-.bg-ivory    { background-color: var(--card-ivory); }
-.bg-cream    { background-color: var(--card-cream); }
-.bg-taupe    { background-color: var(--card-taupe); }
-.bg-charcoal { background-color: var(--card-charcoal); }
+.bg-green {
+  background-color: var(--card-green);
+}
+.bg-red {
+  background-color: var(--card-red);
+}
+.bg-brown {
+  background-color: var(--card-brown);
+}
+.bg-black {
+  background-color: var(--card-black);
+}
+.bg-ivory {
+  background-color: var(--card-ivory);
+}
+.bg-cream {
+  background-color: var(--card-cream);
+}
+.bg-taupe {
+  background-color: var(--card-taupe);
+}
+.bg-charcoal {
+  background-color: var(--card-charcoal);
+}
 
 /* 밝은 배경 카드는 글자를 어둡게 */
 .bg-ivory .brand-card__no,
@@ -393,7 +406,6 @@
   color: var(--color-text-muted);
 }
 
-
 /* =========================================================
    4. 콘텐츠 영역 : CTA 박스
    ========================================================= */
@@ -420,7 +432,6 @@
   margin-bottom: var(--gap-xl);
 }
 
-
 /* =========================================================
    5. 상품카드 영역 : 오늘의 추천 브랜드
    ========================================================= */
@@ -443,7 +454,10 @@
   font-size: var(--font-body);
   border: 1px solid var(--color-line-chip);
   border-radius: var(--radius-full);
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
 }
 
 .filter__chip:hover {
@@ -475,7 +489,9 @@
   border-radius: var(--radius-xl);
   overflow: hidden;
   background-color: var(--color-dark-surface);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 /* 카드 인터랙션 : 살짝 떠오르는 효과 */
@@ -550,7 +566,6 @@
   color: var(--color-text-muted);
   text-align: center;
 }
-
 
 /* =========================================================
    6. 푸터 (Footer)
